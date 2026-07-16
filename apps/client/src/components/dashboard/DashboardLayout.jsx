@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, Suspense } from 'react';
 import { NavLink, Outlet, useNavigate, Link } from 'react-router-dom';
 import {
   LayoutDashboard, FileText, PlusCircle, User, Building2, Users, HardHat,
@@ -8,6 +8,7 @@ import { ROLES } from '@uc/shared';
 import { useAuth } from '@/context/AuthContext';
 import { useTheme } from '@/context/ThemeContext';
 import { cn, initials } from '@/lib/utils';
+import { PageLoader } from '@/components/ui/feedback';
 import NotificationBell from './NotificationBell';
 import Chatbot from '@/components/chatbot/Chatbot';
 
@@ -154,7 +155,10 @@ export default function DashboardLayout() {
         </header>
 
         <main className="p-4 sm:p-6 lg:p-8">
-          <Outlet />
+          {/* Keeps the sidebar and header mounted while a lazy page loads. */}
+          <Suspense fallback={<PageLoader />}>
+            <Outlet />
+          </Suspense>
         </main>
       </div>
 

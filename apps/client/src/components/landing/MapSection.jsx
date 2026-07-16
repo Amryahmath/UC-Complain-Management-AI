@@ -59,10 +59,12 @@ export default function MapSection() {
           {/* Placeholder 3D map: a CSS-tilted plane. Replace the inner plane with a
               rendered map image or a GIS embed later — the pins layer still applies. */}
           <div className="relative" style={{ perspective: '1200px' }}>
+            {/* Visible by default and only animated on reveal: gating visibility on
+                the observer would hide the map for good if it never fires. */}
             <div
               className={cn(
-                'relative aspect-square rounded-3xl border bg-[var(--surface-muted)] shadow-[var(--shadow-lift)] transition-transform duration-700',
-                inView ? 'opacity-100' : 'opacity-0',
+                'relative aspect-square rounded-3xl border bg-[var(--surface-muted)] shadow-[var(--shadow-lift)]',
+                inView && 'animate-[fade-up_.7s_ease-out_both]',
               )}
               style={{ transform: 'rotateX(52deg) rotateZ(-38deg) scale(.86)', transformStyle: 'preserve-3d' }}
               aria-hidden="true"

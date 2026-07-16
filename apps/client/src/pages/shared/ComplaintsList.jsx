@@ -11,7 +11,7 @@ import { PageHeader } from '@/components/dashboard/StatCard';
 import { useApi } from '@/hooks/useApi';
 import { useDebounce } from '@/hooks/useDebounce';
 import { useAuth } from '@/context/AuthContext';
-import { api, tokenStore } from '@/lib/api';
+import { api } from '@/lib/api';
 import { formatDate } from '@/lib/utils';
 
 const statusOptions = Object.values(COMPLAINT_STATUS).map((v) => ({ value: v, label: STATUS_LABELS[v] }));
