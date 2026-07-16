@@ -1,0 +1,256 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  SUPER_ADMIN
+  CITIZEN
+}
+
+enum ComplaintStatus {
+  SUBMITTED
+  ASSIGNED
+  IN_PROGRESS
+  RESOLVED
+  CLOSED
+  REJECTED
+}
+
+enum Priority {
+  LOW
+  MEDIUM
+  HIGH
+  CRITICAL
+}
+
+enum NotificationType {
+  COMPLAINT_SUBMITTED
+  COMPLAINT_ASSIGNED
+  COMPLAINT_UPDATED
+  COMPLAINT_COMPLETED
+}
+
+model User {
+  id           String    @id @default(uuid())
+  name         String
+  email        String    @unique
+  phone        String?
+  address      String?
+  passwordHash String
+  role         Role      @default(CITIZEN)
+  avatarUrl    String?
+  isActive     Boolean   @default(true)
+
+  // Password reset (Forgot Password flow). Token is stored hashed.
+  resetTokenHash String?
+  resetExpiresAt DateTime?
+
+  complaints    Complaint[]
+  notifications Notification[]
+  history       ComplaintHistory[]
+  reviews       Review[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([role])
+  @@index([createdAt])
+}
+
+model Department {
+  id           String  @id @default(uuid())
+  name         String  @unique
+  username     String  @unique
+  passwordHash String
+  email        String?
+  description  String?
+  isActive     Boolean @default(true)
+
+  workers       Worker[]
+  complaints    Complaint[]
+  aiSuggestions AIAnalysis[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([createdAt])
+}
+
+model Worker {
+  id       String  @id @default(uuid())
+  name     String
+  email    String
+  phone    String?
+  position String?
+  isActive Boolean @default(true)
+
+  departmentId String
+  department   Department @relation(fields: [departmentId], references: [id], onDelete: Cascade)
+
+  complaints Complaint[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // A worker's email is unique within their department, not globally.
+  @@unique([departmentId, email])
+  @@index([departmentId])
+}
+
+model Complaint {
+  id            String          @id @default(uuid())
+  // Short human-readable reference shown to citizens, e.g. UCK-2026-000123.
+  reference     String          @unique
+  title         String
+  description   String
+  category      String
+  location      String
+  contactNumber String?
+  status        ComplaintStatus @default(SUBMITTED)
+  priority      Priority        @default(MEDIUM)
+  resolutionNote String?
+  resolvedAt    DateTime?
+
+  citizenId String
+  citizen   User   @relation(fields: [citizenId], references: [id], onDelete: Cascade)
+
+  departmentId String?
+  department   Department? @relation(fields: [departmentId], references: [id], onDelete: SetNull)
+
+  workerId String?
+  worker   Worker? @relation(fields: [workerId], references: [id], onDelete: SetNull)
+
+  images     ComplaintImage[]
+  history    ComplaintHistory[]
+  aiAnalysis AIAnalysis?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([status])
+  @@index([priority])
+  @@index([departmentId])
+  @@index([citizenId])
+  @@index([createdAt])
+}
+
+model ComplaintImage {
+  id       String @id @default(uuid())
+  url      String
+  filename String
+  mimeType String
+  size     Int
+
+  complaintId String
+  complaint   Complaint @relation(fields: [complaintId], references: [id], onDelete: Cascade)
+
+  createdAt DateTime @default(now())
+
+  @@index([complaintId])
+}
+
+model ComplaintHistory {
+  id      String           @id @default(uuid())
+  status  ComplaintStatus?
+  comment String?
+  // Free-text actor label so entries survive the actor being deleted.
+  actor   String
+
+  complaintId String
+  complaint   Complaint @relation(fields: [complaintId], references: [id], onDelete: Cascade)
+
+  userId String?
+  user   User?   @relation(fields: [userId], references: [id], onDelete: SetNull)
+
+  createdAt DateTime @default(now())
+
+  @@index([complaintId])
+  @@index([createdAt])
+}
+
+model Notification {
+  id      String           @id @default(uuid())
+  type    NotificationType
+  title   String
+  message String
+  link    String?
+  isRead  Boolean          @default(false)
+
+  userId String?
+  user   User?   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  // Department-targeted notifications carry no userId.
+  departmentId String?
+
+  createdAt DateTime @default(now())
+
+  @@index([userId, isRead])
+  @@index([departmentId, isRead])
+  @@index([createdAt])
+}
+
+model AIAnalysis {
+  id         String   @id @default(uuid())
+  priority   Priority
+  reason     String
+  confidence Float
+  model      String
+  // Raw Gemini response, kept for auditing and future re-training.
+  raw        Json?
+  // True when a human changed the AI's department or priority.
+  overridden Boolean  @default(false)
+
+  complaintId String    @unique
+  complaint   Complaint @relation(fields: [complaintId], references: [id], onDelete: Cascade)
+
+  suggestedDepartmentId String?
+  suggestedDepartment   Department? @relation(fields: [suggestedDepartmentId], references: [id], onDelete: SetNull)
+
+  createdAt DateTime @default(now())
+
+  @@index([priority])
+  @@index([suggestedDepartmentId])
+}
+
+model Review {
+  id        String  @id @default(uuid())
+  name      String
+  message   String
+  rating    Int     @default(5)
+  isVisible Boolean @default(true)
+
+  userId String?
+  user   User?   @relation(fields: [userId], references: [id], onDelete: SetNull)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([isVisible])
+}
+
+model Gallery {
+  id        String  @id @default(uuid())
+  title     String
+  category  String
+  url       String
+  isVisible Boolean @default(true)
+  sortOrder Int     @default(0)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([isVisible, sortOrder])
+}
+
+model Setting {
+  id    String @id @default(uuid())
+  key   String @unique
+  value String
+
+  updatedAt DateTime @updatedAt
+}
