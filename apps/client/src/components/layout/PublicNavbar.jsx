@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
-import { Menu, X, Sun, Moon, Building2, LayoutDashboard } from 'lucide-react';
+import { Menu, X, Sun, Moon, LayoutDashboard } from 'lucide-react';
 import { useTheme } from '@/context/ThemeContext';
 import { useAuth } from '@/context/AuthContext';
 import { Button } from '@/components/ui/button';
@@ -16,6 +16,25 @@ const LINKS = [
   { label: 'Contact', href: '#contact' },
 ];
 
+/** The council mark: the bay's horizon over a filed record. Drawn, not imported. */
+function Seal({ className }) {
+  return (
+    <span
+      className={cn(
+        'grid h-9 w-9 shrink-0 place-items-center rounded-sm bg-primary-600 text-white',
+        className,
+      )}
+      aria-hidden="true"
+    >
+      <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.75">
+        <path d="M4 8h16" strokeLinecap="round" />
+        <path d="M4 12h16M4 16h10" strokeLinecap="round" opacity=".55" />
+        <circle cx="18" cy="16" r="2.5" />
+      </svg>
+    </span>
+  );
+}
+
 export default function PublicNavbar() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -24,7 +43,7 @@ export default function PublicNavbar() {
   const { pathname } = useLocation();
   const navigate = useNavigate();
 
-  // The hero is dark, so the bar only gains a background once it leaves it.
+  // The hero is light, so the bar only gains a rule and backdrop once it leaves it.
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
     onScroll();
@@ -43,37 +62,23 @@ export default function PublicNavbar() {
   return (
     <header
       className={cn(
-        'fixed top-0 inset-x-0 z-50 transition-all duration-300',
-        scrolled || open ? 'glass border-b shadow-sm' : 'bg-transparent border-transparent',
+        'fixed inset-x-0 top-0 z-50 transition-shadow duration-200',
+        scrolled || open ? 'glass border-b border-(--border-subtle)' : 'border-b border-transparent',
       )}
     >
       <nav className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8" aria-label="Main">
         <div className="flex h-16 items-center justify-between gap-4">
-          <Link to="/" className="flex items-center gap-2.5 shrink-0">
-            <span className="grid h-9 w-9 place-items-center rounded-xl bg-primary-600 text-white">
-              <Building2 className="h-5 w-5" aria-hidden="true" />
-            </span>
-            <span className="leading-tight">
-              <span
-                className={cn(
-                  'block text-sm font-bold transition-colors',
-                  scrolled || open ? '' : 'text-white',
-                )}
-              >
-                UC Kinniya
+          <Link to="/" className="flex shrink-0 items-center gap-2.5">
+            <Seal />
+            <span className="leading-none">
+              <span className="display block text-[13px]" style={{ letterSpacing: '0.01em' }}>
+                UC KINNIYA
               </span>
-              <span
-                className={cn(
-                  'block text-[10px] uppercase tracking-wider transition-colors',
-                  scrolled || open ? 'text-muted' : 'text-white/70',
-                )}
-              >
-                Urban Council
-              </span>
+              <span className="eyebrow mt-1 block text-[9px]">Urban Council</span>
             </span>
           </Link>
 
-          <ul className="hidden md:flex items-center gap-1">
+          <ul className="hidden items-center gap-0.5 md:flex">
             {LINKS.map((link) => (
               <li key={link.href}>
                 <a
@@ -84,12 +89,7 @@ export default function PublicNavbar() {
                       go(link.href);
                     }
                   }}
-                  className={cn(
-                    'rounded-lg px-3 py-2 text-sm font-medium transition-colors',
-                    scrolled
-                      ? 'hover:bg-slate-100 dark:hover:bg-slate-800'
-                      : 'text-white/90 hover:bg-white/10 hover:text-white',
-                  )}
+                  className="rounded-sm px-3 py-2 text-[13px] font-medium text-muted transition-colors hover:text-(--text-strong)"
                 >
                   {link.label}
                 </a>
@@ -101,12 +101,7 @@ export default function PublicNavbar() {
             <button
               onClick={toggle}
               aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
-              className={cn(
-                'grid h-9 w-9 place-items-center rounded-lg transition-colors',
-                scrolled || open
-                  ? 'hover:bg-slate-100 dark:hover:bg-slate-800'
-                  : 'text-white hover:bg-white/10',
-              )}
+              className="grid h-9 w-9 place-items-center rounded-sm text-muted transition-colors hover:bg-slate-100 hover:text-(--text-strong) dark:hover:bg-slate-800"
             >
               {theme === 'dark' ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
             </button>
@@ -117,26 +112,18 @@ export default function PublicNavbar() {
                 Dashboard
               </Button>
             ) : (
-              <div className="hidden sm:flex items-center gap-2">
-                <Button
-                  variant={scrolled || open ? 'ghost' : 'outline'}
-                  size="sm"
-                  className={cn(!scrolled && !open && 'border-white/30 text-white hover:bg-white/10')}
-                  onClick={() => navigate('/login')}
-                >
-                  Login
+              <div className="hidden items-center gap-2 sm:flex">
+                <Button variant="ghost" size="sm" onClick={() => navigate('/login')}>
+                  Sign in
                 </Button>
                 <Button size="sm" onClick={() => navigate('/register')}>
-                  Register
+                  Report a problem
                 </Button>
               </div>
             )}
 
             <button
-              className={cn(
-                'md:hidden grid h-9 w-9 place-items-center rounded-lg',
-                scrolled || open ? '' : 'text-white',
-              )}
+              className="grid h-9 w-9 place-items-center rounded-sm md:hidden"
               onClick={() => setOpen((v) => !v)}
               aria-expanded={open}
               aria-label="Toggle menu"
@@ -147,8 +134,8 @@ export default function PublicNavbar() {
         </div>
 
         {open && (
-          <div className="md:hidden pb-4">
-            <ul className="space-y-1">
+          <div className="pb-4 md:hidden">
+            <ul className="space-y-0.5">
               {LINKS.map((link) => (
                 <li key={link.href}>
                   <a
@@ -157,7 +144,7 @@ export default function PublicNavbar() {
                       if (!isLanding) e.preventDefault();
                       go(link.href);
                     }}
-                    className="block rounded-lg px-3 py-2.5 text-sm font-medium hover:bg-slate-100 dark:hover:bg-slate-800"
+                    className="block rounded-sm px-3 py-2.5 text-sm font-medium hover:bg-slate-100 dark:hover:bg-slate-800"
                   >
                     {link.label}
                   </a>
@@ -167,9 +154,9 @@ export default function PublicNavbar() {
             {!user && (
               <div className="mt-3 grid grid-cols-2 gap-2">
                 <Button variant="outline" onClick={() => navigate('/login')}>
-                  Login
+                  Sign in
                 </Button>
-                <Button onClick={() => navigate('/register')}>Register</Button>
+                <Button onClick={() => navigate('/register')}>Report a problem</Button>
               </div>
             )}
           </div>

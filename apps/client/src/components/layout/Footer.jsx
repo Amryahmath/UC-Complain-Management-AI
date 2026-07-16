@@ -21,10 +21,10 @@ export default function Footer() {
         <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-4">
           <div>
             <div className="flex items-center gap-2.5">
-              <span className="grid h-9 w-9 place-items-center rounded-xl bg-primary-600 text-white">
+              <span className="grid h-9 w-9 place-items-center rounded-sm bg-primary-600 text-white">
                 <Building2 className="h-5 w-5" aria-hidden="true" />
               </span>
-              <span className="font-bold">UC Kinniya</span>
+              <span className="display text-[13px]">UC KINNIYA</span>
             </div>
             <p className="mt-4 text-sm text-muted leading-relaxed">
               The official complaint portal of Urban Council Kinniya. Report a problem in your
@@ -36,7 +36,7 @@ export default function Footer() {
                   key={label}
                   href={href}
                   aria-label={label}
-                  className="grid h-9 w-9 place-items-center rounded-lg border hover:bg-primary-600 hover:text-white hover:border-primary-600 transition-colors"
+                  className="grid h-9 w-9 place-items-center rounded-sm border hover:bg-primary-600 hover:text-white hover:border-primary-600 transition-colors"
                 >
                   <Icon className="h-4 w-4" aria-hidden="true" />
                 </a>
@@ -45,7 +45,7 @@ export default function Footer() {
           </div>
 
           <div>
-            <h3 className="font-semibold text-sm">Contact</h3>
+            <h3 className="eyebrow">Contact</h3>
             <ul className="mt-4 space-y-3 text-sm text-muted">
               <li className="flex gap-2.5">
                 <MapPin className="h-4 w-4 mt-0.5 shrink-0 text-primary-600" aria-hidden="true" />
@@ -71,7 +71,7 @@ export default function Footer() {
           </div>
 
           <div>
-            <h3 className="font-semibold text-sm">Quick links</h3>
+            <h3 className="eyebrow">Quick links</h3>
             <ul className="mt-4 space-y-2.5 text-sm text-muted">
               {QUICK_LINKS.map((link) => (
                 <li key={link.label}>
@@ -84,9 +84,9 @@ export default function Footer() {
           </div>
 
           <div>
-            <h3 className="font-semibold text-sm">Find us</h3>
+            <h3 className="eyebrow">Find us</h3>
             {/* Placeholder for an embedded Google Map; swap in an <iframe> when a key is available. */}
-            <div className="mt-4 aspect-[4/3] rounded-xl border border-dashed grid place-items-center bg-(--surface) text-center px-4">
+            <div className="mt-4 aspect-[4/3] rounded-sm border border-dashed grid place-items-center bg-(--surface) text-center px-4">
               <div>
                 <MapPin className="h-6 w-6 mx-auto text-primary-600" aria-hidden="true" />
                 <p className="mt-2 text-xs text-muted">

@@ -64,7 +64,7 @@ export default function NotificationBell() {
     <div className="relative" ref={panelRef}>
       <button
         onClick={() => setOpen((v) => !v)}
-        className="relative grid h-9 w-9 place-items-center rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800"
+        className="relative grid h-9 w-9 place-items-center rounded-sm hover:bg-slate-100 dark:hover:bg-slate-800"
         aria-label={unread ? `Notifications, ${unread} unread` : 'Notifications'}
         aria-expanded={open}
       >
@@ -77,7 +77,7 @@ export default function NotificationBell() {
       </button>
 
       {open && (
-        <div className="absolute right-0 mt-2 w-80 overflow-hidden rounded-xl border shadow-lg bg-(--surface-raised) z-50">
+        <div className="absolute right-0 mt-2 w-80 overflow-hidden rounded-sm border shadow-lg bg-(--surface-raised) z-50">
           <div className="flex items-center justify-between border-b px-4 py-2.5">
             <p className="text-sm font-semibold">Notifications</p>
             {unread > 0 && (

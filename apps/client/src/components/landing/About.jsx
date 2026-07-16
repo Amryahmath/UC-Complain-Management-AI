@@ -21,13 +21,15 @@ const PILLARS = [
   },
 ];
 
+// One treatment for all six: the icon is what distinguishes a service, not a
+// colour. Six unrelated hues would compete with the ledger for attention.
 const SERVICES = [
-  { icon: Trash2, title: 'Waste Management', body: 'Household collection, street cleaning, and illegal dumping.', color: 'text-secondary-600 bg-secondary-50 dark:bg-secondary-500/10' },
-  { icon: Droplets, title: 'Water & Drainage', body: 'Supply interruptions, leaks, and blocked drains.', color: 'text-primary-600 bg-primary-50 dark:bg-primary-500/10' },
-  { icon: Construction, title: 'Roads & Footpaths', body: 'Potholes, damaged surfaces, and road safety works.', color: 'text-accent-600 bg-accent-50 dark:bg-accent-500/10' },
-  { icon: Lightbulb, title: 'Street Lighting', body: 'Faulty lamps, dark stretches, and electrical poles.', color: 'text-amber-600 bg-amber-50 dark:bg-amber-500/10' },
-  { icon: HeartPulse, title: 'Public Health', body: 'Sanitation, food safety, and health hazards.', color: 'text-rose-600 bg-rose-50 dark:bg-rose-500/10' },
-  { icon: Building, title: 'Engineering', body: 'Public buildings, structures, and municipal projects.', color: 'text-violet-600 bg-violet-50 dark:bg-violet-500/10' },
+  { icon: Trash2, title: 'Waste Management', body: 'Household collection, street cleaning, and illegal dumping.' },
+  { icon: Droplets, title: 'Water & Drainage', body: 'Supply interruptions, leaks, and blocked drains.' },
+  { icon: Construction, title: 'Roads & Footpaths', body: 'Potholes, damaged surfaces, and road safety works.' },
+  { icon: Lightbulb, title: 'Street Lighting', body: 'Faulty lamps, dark stretches, and electrical poles.' },
+  { icon: HeartPulse, title: 'Public Health', body: 'Sanitation, food safety, and health hazards.' },
+  { icon: Building, title: 'Engineering', body: 'Public buildings, structures, and municipal projects.' },
 ];
 
 export default function About() {
@@ -38,8 +40,8 @@ export default function About() {
       <section id="about" className="py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="max-w-2xl">
-            <span className="text-sm font-semibold text-primary-600">About us</span>
-            <h2 className="mt-2 text-3xl sm:text-4xl font-bold tracking-tight">
+            <span className="eyebrow">About us</span>
+            <h2 className="display mt-3 text-[clamp(1.9rem,3.4vw,2.6rem)]">
               Serving Kinniya, one request at a time
             </h2>
             <p className="mt-4 text-muted leading-relaxed">
@@ -58,7 +60,7 @@ export default function About() {
                 className={cn('p-6', inView && 'animate-[fade-up_.6s_ease-out_both]')}
                 style={{ animationDelay: `${i * 120}ms` }}
               >
-                <span className="grid h-11 w-11 place-items-center rounded-xl bg-primary-50 dark:bg-primary-500/10 text-primary-600">
+                <span className="grid h-11 w-11 place-items-center rounded-sm bg-primary-50 dark:bg-primary-500/10 text-primary-600">
                   <pillar.icon className="h-5 w-5" aria-hidden="true" />
                 </span>
                 <h3 className="mt-4 font-semibold">{pillar.title}</h3>
@@ -72,8 +74,8 @@ export default function About() {
       <section id="services" className="py-24 bg-(--surface-muted) border-y">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="max-w-2xl">
-            <span className="text-sm font-semibold text-primary-600">Services</span>
-            <h2 className="mt-2 text-3xl sm:text-4xl font-bold tracking-tight">
+            <span className="eyebrow">Services</span>
+            <h2 className="display mt-3 text-[clamp(1.9rem,3.4vw,2.6rem)]">
               What you can report
             </h2>
             <p className="mt-4 text-muted">
@@ -85,7 +87,7 @@ export default function About() {
           <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {SERVICES.map((service) => (
               <Card key={service.title} hover className="p-6 flex gap-4">
-                <span className={cn('grid h-11 w-11 shrink-0 place-items-center rounded-xl', service.color)}>
+                <span className="grid h-11 w-11 shrink-0 place-items-center rounded-sm bg-primary-50 text-primary-600 dark:bg-primary-500/10 dark:text-primary-300">
                   <service.icon className="h-5 w-5" aria-hidden="true" />
                 </span>
                 <div>

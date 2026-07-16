@@ -55,7 +55,7 @@ export default function Users() {
                 }}
                 placeholder="Search by name or email…"
                 aria-label="Search users"
-                className="h-10 w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-(--surface) pl-9 pr-3 text-sm placeholder:text-slate-400 focus:border-primary-500"
+                className="h-10 w-full rounded-sm border border-slate-300 dark:border-slate-600 bg-(--surface) pl-9 pr-3 text-sm placeholder:text-slate-400 focus:border-primary-500"
               />
             </div>
           </div>
@@ -127,8 +127,8 @@ export default function Users() {
                           onClick={() => toggleActive(u)}
                           className={
                             u.isActive
-                              ? 'rounded-lg border px-2.5 py-1 text-xs hover:bg-red-50 hover:text-red-600 dark:hover:bg-red-950/40'
-                              : 'rounded-lg border border-red-300 px-2.5 py-1 text-xs text-red-600 hover:bg-secondary-50 hover:text-secondary-700 hover:border-secondary-300'
+                              ? 'rounded-sm border px-2.5 py-1 text-xs hover:bg-accent-50 hover:text-accent-600 dark:hover:bg-accent-500/10'
+                              : 'rounded-sm border border-accent-300 px-2.5 py-1 text-xs text-accent-600 hover:bg-secondary-50 hover:text-secondary-700 hover:border-secondary-300'
                           }
                         >
                           {u.isActive ? 'Deactivate' : 'Reactivate'}

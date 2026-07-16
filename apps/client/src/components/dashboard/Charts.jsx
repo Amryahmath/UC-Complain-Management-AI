@@ -8,22 +8,24 @@ import { EmptyState } from '@/components/ui/feedback';
 
 // Chart colours are fixed hexes, not CSS variables: Recharts renders to SVG
 // attributes that cannot resolve var() reliably across themes.
-export const CHART_COLORS = ['#2563eb', '#10b981', '#f97316', '#8b5cf6', '#ec4899', '#06b6d4', '#eab308', '#64748b'];
+// Lagoon → palm → laterite, with mineral greys between. Ordered so adjacent
+// categories stay distinguishable rather than cycling through a rainbow.
+export const CHART_COLORS = ['#0a5450', '#497a2e', '#c0492b', '#2e8580', '#97c47c', '#e09a7c', '#74827c', '#052624'];
 
 const STATUS_COLORS = {
-  SUBMITTED: '#64748b',
-  ASSIGNED: '#2563eb',
-  IN_PROGRESS: '#f97316',
-  RESOLVED: '#10b981',
-  CLOSED: '#334155',
-  REJECTED: '#ef4444',
+  SUBMITTED: '#9aa6a0',
+  ASSIGNED: '#2e8580',
+  IN_PROGRESS: '#0a5450',
+  RESOLVED: '#497a2e',
+  CLOSED: '#3c4640',
+  REJECTED: '#c0492b',
 };
 
 const PRIORITY_COLORS = {
-  LOW: '#64748b',
-  MEDIUM: '#2563eb',
-  HIGH: '#f97316',
-  CRITICAL: '#ef4444',
+  LOW: '#9aa6a0',
+  MEDIUM: '#2e8580',
+  HIGH: '#e09a7c',
+  CRITICAL: '#c0492b',
 };
 
 const tooltipStyle = {

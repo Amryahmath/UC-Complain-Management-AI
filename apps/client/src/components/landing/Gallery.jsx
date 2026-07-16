@@ -15,15 +15,16 @@ const FALLBACK = {
   ],
 };
 
-// Deterministic tint per category so the placeholders read as a set.
+// Tints stay inside the Kinniya palette — laterite for the roads and earth,
+// palm for green space, lagoon for water and coast, mineral for the built town.
 const TINTS = {
-  Roads: 'from-accent-500/30 to-accent-700/40',
-  Parks: 'from-secondary-500/30 to-secondary-700/40',
-  Waste: 'from-emerald-500/30 to-emerald-700/40',
-  Water: 'from-primary-500/30 to-primary-700/40',
-  Buildings: 'from-violet-500/30 to-violet-700/40',
-  Beach: 'from-cyan-500/30 to-cyan-700/40',
-  Town: 'from-slate-500/30 to-slate-700/40',
+  Roads: 'from-accent-500/25 to-accent-700/40',
+  Parks: 'from-secondary-500/25 to-secondary-700/40',
+  Waste: 'from-secondary-600/25 to-secondary-800/40',
+  Water: 'from-primary-400/25 to-primary-700/40',
+  Buildings: 'from-slate-400/25 to-slate-700/40',
+  Beach: 'from-primary-300/30 to-primary-600/40',
+  Town: 'from-slate-500/25 to-slate-800/40',
 };
 
 function Tile({ item, onOpen, className }) {
@@ -33,7 +34,7 @@ function Tile({ item, onOpen, className }) {
     <button
       onClick={() => onOpen(item)}
       className={cn(
-        'group relative overflow-hidden rounded-2xl border text-left',
+        'group relative overflow-hidden rounded-md border text-left',
         className,
       )}
     >
@@ -71,8 +72,8 @@ export default function Gallery() {
     <section id="gallery" className="py-24 bg-(--surface-muted) border-y">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="max-w-2xl">
-          <span className="text-sm font-semibold text-primary-600">Gallery</span>
-          <h2 className="mt-2 text-3xl sm:text-4xl font-bold tracking-tight">Kinniya at work</h2>
+          <span className="eyebrow">Gallery</span>
+          <h2 className="display mt-3 text-[clamp(1.9rem,3.4vw,2.6rem)]">Kinniya at work</h2>
           <p className="mt-4 text-muted">
             Public projects, services and places around the town.
           </p>
@@ -108,11 +109,11 @@ export default function Gallery() {
           </button>
           <figure className="max-w-3xl w-full" onClick={(e) => e.stopPropagation()}>
             {active.url ? (
-              <img src={active.url} alt={active.title} className="w-full rounded-2xl" />
+              <img src={active.url} alt={active.title} className="w-full rounded-md" />
             ) : (
               <div
                 className={cn(
-                  'aspect-video w-full rounded-2xl bg-gradient-to-br grid place-items-center',
+                  'aspect-video w-full rounded-md bg-gradient-to-br grid place-items-center',
                   TINTS[active.category] || 'from-primary-500/30 to-primary-700/40',
                 )}
               >

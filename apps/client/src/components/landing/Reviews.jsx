@@ -51,8 +51,8 @@ export default function Reviews() {
     <section id="reviews" className="py-24 overflow-hidden">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="max-w-2xl">
-          <span className="text-sm font-semibold text-primary-600">Reviews</span>
-          <h2 className="mt-2 text-3xl sm:text-4xl font-bold tracking-tight">
+          <span className="eyebrow">Reviews</span>
+          <h2 className="display mt-3 text-[clamp(1.9rem,3.4vw,2.6rem)]">
             What residents say
           </h2>
           <p className="mt-4 text-muted">

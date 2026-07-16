@@ -37,18 +37,20 @@ export function initials(name = '') {
     .join('');
 }
 
+// Lagoon for in-flight work, palm for done, laterite reserved for what is
+// actually urgent. Critical earns a solid fill — the only one on the page.
 export const STATUS_STYLES = {
   SUBMITTED: 'bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300',
-  ASSIGNED: 'bg-primary-100 text-primary-700 dark:bg-primary-900/40 dark:text-primary-300',
-  IN_PROGRESS: 'bg-accent-100 text-accent-700 dark:bg-accent-500/20 dark:text-accent-300',
+  ASSIGNED: 'bg-primary-100 text-primary-700 dark:bg-primary-900/50 dark:text-primary-200',
+  IN_PROGRESS: 'bg-primary-600 text-white dark:bg-primary-500 dark:text-white',
   RESOLVED: 'bg-secondary-100 text-secondary-700 dark:bg-secondary-500/20 dark:text-secondary-300',
   CLOSED: 'bg-slate-200 text-slate-600 dark:bg-slate-700 dark:text-slate-300',
-  REJECTED: 'bg-red-100 text-red-700 dark:bg-red-500/20 dark:text-red-300',
+  REJECTED: 'bg-accent-100 text-accent-700 dark:bg-accent-500/20 dark:text-accent-300',
 };
 
 export const PRIORITY_STYLES = {
-  LOW: 'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300',
-  MEDIUM: 'bg-primary-100 text-primary-700 dark:bg-primary-900/40 dark:text-primary-300',
+  LOW: 'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-400',
+  MEDIUM: 'bg-slate-200 text-slate-700 dark:bg-slate-700 dark:text-slate-200',
   HIGH: 'bg-accent-100 text-accent-700 dark:bg-accent-500/20 dark:text-accent-300',
-  CRITICAL: 'bg-red-100 text-red-700 dark:bg-red-500/20 dark:text-red-300',
+  CRITICAL: 'bg-accent-600 text-white dark:bg-accent-500 dark:text-white',
 };

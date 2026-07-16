@@ -62,10 +62,10 @@ function Timeline({ history, status }) {
 
       {status === COMPLAINT_STATUS.REJECTED && (
         <li className="flex gap-3">
-          <span className="grid h-6 w-6 shrink-0 place-items-center rounded-full border-2 border-red-500 bg-red-500 text-white">
+          <span className="grid h-6 w-6 shrink-0 place-items-center rounded-full border-2 border-accent-500 bg-accent-500 text-white">
             <XIcon className="h-3.5 w-3.5" aria-hidden="true" />
           </span>
-          <p className="text-sm font-medium text-red-600">Rejected</p>
+          <p className="text-sm font-medium text-accent-600">Rejected</p>
         </li>
       )}
     </ol>
@@ -196,7 +196,7 @@ export default function ComplaintDetails() {
               </div>
 
               {c.resolutionNote && (
-                <div className="mt-5 rounded-xl bg-secondary-50 dark:bg-secondary-500/10 p-4">
+                <div className="mt-5 rounded-sm bg-secondary-50 dark:bg-secondary-500/10 p-4">
                   <p className="text-xs font-medium text-secondary-700 dark:text-secondary-300">
                     Resolution note
                   </p>
@@ -219,7 +219,7 @@ export default function ComplaintDetails() {
                       href={img.url}
                       target="_blank"
                       rel="noreferrer"
-                      className="aspect-square overflow-hidden rounded-xl border hover:opacity-90"
+                      className="aspect-square overflow-hidden rounded-sm border hover:opacity-90"
                     >
                       <img src={img.url} alt="" loading="lazy" className="h-full w-full object-cover" />
                     </a>
@@ -237,7 +237,7 @@ export default function ComplaintDetails() {
               {c.history
                 .filter((h) => h.comment)
                 .map((h) => (
-                  <div key={h.id} className="rounded-xl bg-(--surface-muted) p-3.5">
+                  <div key={h.id} className="rounded-sm bg-(--surface-muted) p-3.5">
                     <div className="flex items-center justify-between gap-2">
                       <p className="text-sm font-medium">{h.actor}</p>
                       <p className="text-xs text-muted">{formatDate(h.createdAt, true)}</p>
@@ -300,7 +300,7 @@ export default function ComplaintDetails() {
                   <p className="mt-0.5">{ai.reason}</p>
                 </div>
                 {ai.overridden && (
-                  <p className="rounded-lg bg-accent-50 dark:bg-accent-500/10 px-2.5 py-1.5 text-xs text-accent-700 dark:text-accent-300">
+                  <p className="rounded-sm bg-accent-50 dark:bg-accent-500/10 px-2.5 py-1.5 text-xs text-accent-700 dark:text-accent-300">
                     A council officer has overridden this recommendation.
                   </p>
                 )}

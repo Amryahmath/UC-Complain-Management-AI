@@ -33,6 +33,44 @@ router.get(
   }),
 );
 
+// GET /api/public/ledger — the public record shown on the landing page.
+//
+// Deliberately carries no free text. Titles, descriptions and locations are
+// written by citizens and routinely identify a household ("leak at 42 Lane 3"),
+// so publishing them would leak private information. Category, department and
+// status describe how the council is performing without exposing anyone.
+router.get(
+  '/ledger',
+  asyncHandler(async (req, res) => {
+    const rows = await prisma.complaint.findMany({
+      orderBy: { createdAt: 'desc' },
+      take: 12,
+      select: {
+        reference: true,
+        category: true,
+        status: true,
+        createdAt: true,
+        resolvedAt: true,
+        department: { select: { name: true } },
+      },
+    });
+
+    const items = rows.map((row) => ({
+      reference: row.reference,
+      category: row.category,
+      department: row.department?.name ?? null,
+      status: row.status,
+      // Whole days from filing to resolution; null while still open.
+      days: row.resolvedAt
+        ? Math.max(0, Math.round((row.resolvedAt - row.createdAt) / 86400000))
+        : null,
+      openedAt: row.createdAt,
+    }));
+
+    res.json({ items });
+  }),
+);
+
 // GET /api/public/stats — counters shown on the landing page.
 router.get(
   '/stats',

@@ -3,24 +3,26 @@ import { cva } from 'class-variance-authority';
 import { Loader2 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
+// Controls are stamped, not floated: a small radius, no scale bounce, and the
+// label carries the display face so actions read in the council's own voice.
 const buttonVariants = cva(
-  'inline-flex items-center justify-center gap-2 rounded-xl font-medium transition-all disabled:pointer-events-none disabled:opacity-50 whitespace-nowrap',
+  'inline-flex items-center justify-center gap-2 rounded-sm font-medium transition-colors disabled:pointer-events-none disabled:opacity-50 whitespace-nowrap font-[family-name:var(--font-sans)]',
   {
     variants: {
       variant: {
-        primary: 'bg-primary-600 text-white hover:bg-primary-700 active:scale-[.98] shadow-sm',
-        secondary: 'bg-secondary-600 text-white hover:bg-secondary-700 active:scale-[.98] shadow-sm',
-        accent: 'bg-accent-500 text-white hover:bg-accent-600 active:scale-[.98] shadow-sm',
+        primary: 'bg-primary-600 text-white hover:bg-primary-700',
+        secondary: 'bg-secondary-600 text-white hover:bg-secondary-700',
+        accent: 'bg-accent-500 text-white hover:bg-accent-600',
         outline:
-          'border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800',
-        ghost: 'hover:bg-slate-100 dark:hover:bg-slate-800',
-        danger: 'bg-red-600 text-white hover:bg-red-700 active:scale-[.98] shadow-sm',
-        link: 'text-primary-600 dark:text-primary-400 hover:underline p-0 h-auto',
+          'border border-slate-300 dark:border-slate-600 hover:bg-slate-100 dark:hover:bg-slate-800',
+        ghost: 'text-muted hover:bg-slate-100 hover:text-(--text-strong) dark:hover:bg-slate-800',
+        danger: 'bg-accent-600 text-white hover:bg-accent-700',
+        link: 'text-primary-600 dark:text-primary-300 hover:underline p-0 h-auto',
       },
       size: {
-        sm: 'h-9 px-3 text-sm',
-        md: 'h-10 px-4 text-sm',
-        lg: 'h-12 px-6 text-base',
+        sm: 'h-8 px-3 text-[13px]',
+        md: 'h-10 px-4 text-[13px]',
+        lg: 'h-11 px-5 text-sm',
         icon: 'h-10 w-10',
       },
     },

@@ -16,7 +16,7 @@ export function PageLoader({ label = 'Loading…' }) {
 
 export function Skeleton({ className }) {
   return (
-    <div className={cn('animate-pulse rounded-lg bg-slate-200 dark:bg-slate-800', className)} />
+    <div className={cn('animate-pulse rounded-sm bg-slate-200 dark:bg-slate-800', className)} />
   );
 }
 
@@ -37,10 +37,10 @@ export function EmptyState({ icon: Icon = Inbox, title, description, action }) {
 
 export function ErrorState({ message, onRetry }) {
   return (
-    <div className="rounded-xl border border-red-200 dark:border-red-900/50 bg-red-50 dark:bg-red-950/30 p-4 text-sm">
-      <p className="text-red-700 dark:text-red-300">{message}</p>
+    <div className="rounded-sm border border-accent-200 dark:border-accent-500/20 bg-accent-50 dark:bg-accent-950/30 p-4 text-sm">
+      <p className="text-accent-700 dark:text-accent-300">{message}</p>
       {onRetry && (
-        <button onClick={onRetry} className="mt-2 text-red-700 dark:text-red-300 underline">
+        <button onClick={onRetry} className="mt-2 text-accent-700 dark:text-accent-300 underline">
           Try again
         </button>
       )}

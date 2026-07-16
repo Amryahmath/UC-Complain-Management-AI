@@ -5,7 +5,8 @@ export function Card({ className, hover = false, ...props }) {
     <div
       className={cn(
         'surface-card',
-        hover && 'transition-transform duration-200 hover:-translate-y-1 hover:shadow-(--shadow-lift)',
+        // Records sit flat on the desk; hover firms the edge rather than lifting.
+        hover && 'transition-colors duration-150 hover:border-primary-300 dark:hover:border-primary-700',
         className,
       )}
       {...props}

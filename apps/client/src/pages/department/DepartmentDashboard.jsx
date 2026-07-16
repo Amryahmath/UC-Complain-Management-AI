@@ -22,7 +22,7 @@ export default function DepartmentDashboard() {
       <PageHeader title={user.name} description="Complaints routed to your department." />
 
       {urgent > 0 && (
-        <div className="mb-5 flex items-center gap-3 rounded-xl border border-accent-300 dark:border-accent-500/40 bg-accent-50 dark:bg-accent-500/10 p-4">
+        <div className="mb-5 flex items-center gap-3 rounded-sm border border-accent-300 dark:border-accent-500/40 bg-accent-50 dark:bg-accent-500/10 p-4">
           <AlertTriangle className="h-5 w-5 shrink-0 text-accent-600" aria-hidden="true" />
           <p className="text-sm">
             <span className="font-semibold">{urgent}</span> complaint{urgent === 1 ? '' : 's'} marked

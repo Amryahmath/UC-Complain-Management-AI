@@ -158,7 +158,7 @@ export default function SubmitComplaint() {
                   e.preventDefault();
                   addFiles(Array.from(e.dataTransfer.files));
                 }}
-                className="flex cursor-pointer flex-col items-center justify-center gap-2 rounded-xl border-2 border-dashed py-8 text-center hover:border-primary-500 hover:bg-primary-50/40 dark:hover:bg-primary-500/5 transition-colors"
+                className="flex cursor-pointer flex-col items-center justify-center gap-2 rounded-sm border-2 border-dashed py-8 text-center hover:border-primary-500 hover:bg-primary-50/40 dark:hover:bg-primary-500/5 transition-colors"
               >
                 <Upload className="h-6 w-6 text-slate-400" aria-hidden="true" />
                 <span className="text-sm font-medium">Drop images here or click to browse</span>
@@ -181,7 +181,7 @@ export default function SubmitComplaint() {
               {files.length > 0 && (
                 <ul className="mt-3 grid grid-cols-3 gap-3 sm:grid-cols-5">
                   {files.map((file, i) => (
-                    <li key={i} className="group relative aspect-square overflow-hidden rounded-xl border">
+                    <li key={i} className="group relative aspect-square overflow-hidden rounded-sm border">
                       <img src={file.preview} alt="" className="h-full w-full object-cover" />
                       <button
                         type="button"
@@ -197,7 +197,7 @@ export default function SubmitComplaint() {
               )}
             </div>
 
-            <div className="flex gap-3 rounded-xl bg-primary-50 dark:bg-primary-500/10 p-3.5">
+            <div className="flex gap-3 rounded-sm bg-primary-50 dark:bg-primary-500/10 p-3.5">
               <Sparkles className="h-4 w-4 shrink-0 text-primary-600 mt-0.5" aria-hidden="true" />
               <p className="text-xs text-primary-900 dark:text-primary-200 leading-relaxed">
                 When you submit, your description and photos are read automatically to work out which

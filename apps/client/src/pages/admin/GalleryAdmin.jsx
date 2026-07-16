@@ -117,14 +117,14 @@ export default function GalleryAdmin() {
                   <button
                     onClick={() => toggle(item)}
                     aria-label={item.isVisible ? 'Hide' : 'Show'}
-                    className="grid h-8 w-8 place-items-center rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800"
+                    className="grid h-8 w-8 place-items-center rounded-sm hover:bg-slate-100 dark:hover:bg-slate-800"
                   >
                     {item.isVisible ? <Eye className="h-3.5 w-3.5" /> : <EyeOff className="h-3.5 w-3.5" />}
                   </button>
                   <button
                     onClick={() => setDeleting(item)}
                     aria-label={`Delete ${item.title}`}
-                    className="grid h-8 w-8 place-items-center rounded-lg text-red-600 hover:bg-red-50 dark:hover:bg-red-950/40"
+                    className="grid h-8 w-8 place-items-center rounded-sm text-accent-600 hover:bg-accent-50 dark:hover:bg-accent-500/10"
                   >
                     <Trash2 className="h-3.5 w-3.5" />
                   </button>

@@ -2,13 +2,13 @@ import { forwardRef, useId } from 'react';
 import { cn } from '@/lib/utils';
 
 const fieldStyles =
-  'w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-(--surface) px-3 py-2 text-sm transition-colors placeholder:text-slate-400 focus:border-primary-500 disabled:opacity-60';
+  'w-full rounded-sm border border-slate-300 dark:border-slate-600 bg-(--surface) px-3 py-2 text-sm transition-colors placeholder:text-slate-400 focus:border-primary-500 disabled:opacity-60';
 
 export function Label({ className, children, required, ...props }) {
   return (
     <label className={cn('block text-sm font-medium mb-1.5', className)} {...props}>
       {children}
-      {required && <span className="text-red-500 ml-0.5">*</span>}
+      {required && <span className="text-accent-500 ml-0.5">*</span>}
     </label>
   );
 }
@@ -25,7 +25,7 @@ function Field({ id, label, error, hint, required, children }) {
       )}
       {children}
       {error ? (
-        <p id={`${id}-error`} className="mt-1 text-xs text-red-500">
+        <p id={`${id}-error`} className="mt-1 text-xs text-accent-500">
           {error}
         </p>
       ) : hint ? (
@@ -51,7 +51,7 @@ export const Input = forwardRef(function Input(
         required={required}
         aria-invalid={!!error}
         aria-describedby={error ? `${fieldId}-error` : hint ? `${fieldId}-hint` : undefined}
-        className={cn(fieldStyles, 'h-10', error && 'border-red-500', className)}
+        className={cn(fieldStyles, 'h-10', error && 'border-accent-500', className)}
         {...props}
       />
     </Field>
@@ -73,7 +73,7 @@ export const Textarea = forwardRef(function Textarea(
         required={required}
         aria-invalid={!!error}
         aria-describedby={error ? `${fieldId}-error` : hint ? `${fieldId}-hint` : undefined}
-        className={cn(fieldStyles, 'resize-y', error && 'border-red-500', className)}
+        className={cn(fieldStyles, 'resize-y', error && 'border-accent-500', className)}
         {...props}
       />
     </Field>
@@ -94,7 +94,7 @@ export const Select = forwardRef(function Select(
         required={required}
         aria-invalid={!!error}
         aria-describedby={error ? `${fieldId}-error` : hint ? `${fieldId}-hint` : undefined}
-        className={cn(fieldStyles, 'h-10', error && 'border-red-500', className)}
+        className={cn(fieldStyles, 'h-10', error && 'border-accent-500', className)}
         {...props}
       >
         {placeholder && <option value="">{placeholder}</option>}

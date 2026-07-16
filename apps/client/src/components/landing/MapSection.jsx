@@ -24,8 +24,8 @@ export default function MapSection() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid lg:grid-cols-2 gap-14 items-center">
           <div ref={ref}>
-            <span className="text-sm font-semibold text-primary-600">Explore Kinniya</span>
-            <h2 className="mt-2 text-3xl sm:text-4xl font-bold tracking-tight">
+            <span className="eyebrow">Explore Kinniya</span>
+            <h2 className="display mt-3 text-[clamp(1.9rem,3.4vw,2.6rem)]">
               Your town, on the map
             </h2>
             <p className="mt-4 text-muted leading-relaxed">
@@ -44,7 +44,7 @@ export default function MapSection() {
                   )}
                   style={{ animationDelay: `${i * 140}ms` }}
                 >
-                  <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-primary-50 dark:bg-primary-500/10 text-primary-600">
+                  <span className="grid h-10 w-10 shrink-0 place-items-center rounded-sm bg-primary-50 dark:bg-primary-500/10 text-primary-600">
                     <item.icon className="h-5 w-5" aria-hidden="true" />
                   </span>
                   <div>
@@ -63,21 +63,21 @@ export default function MapSection() {
                 the observer would hide the map for good if it never fires. */}
             <div
               className={cn(
-                'relative aspect-square rounded-3xl border bg-(--surface-muted) shadow-(--shadow-lift)',
+                'relative aspect-square rounded-md border bg-(--surface-muted) shadow-(--shadow-lift)',
                 inView && 'animate-[fade-up_.7s_ease-out_both]',
               )}
               style={{ transform: 'rotateX(52deg) rotateZ(-38deg) scale(.86)', transformStyle: 'preserve-3d' }}
               aria-hidden="true"
             >
               <div
-                className="absolute inset-0 rounded-3xl opacity-60"
+                className="absolute inset-0 rounded-md opacity-60"
                 style={{
                   backgroundImage:
                     'linear-gradient(var(--border-subtle) 1px, transparent 1px), linear-gradient(90deg, var(--border-subtle) 1px, transparent 1px)',
                   backgroundSize: '40px 40px',
                 }}
               />
-              <div className="absolute inset-0 rounded-3xl bg-gradient-to-br from-secondary-500/10 via-transparent to-primary-500/20" />
+              <div className="absolute inset-0 rounded-md bg-gradient-to-br from-secondary-500/10 via-transparent to-primary-500/20" />
 
               {/* The bay */}
               <div className="absolute left-[8%] top-[8%] h-[38%] w-[46%] rounded-[40%_60%_55%_45%] bg-primary-400/30 border border-primary-400/40" />
@@ -85,7 +85,7 @@ export default function MapSection() {
               <div className="absolute left-0 top-[52%] h-1.5 w-full bg-accent-400/50 rounded-full" />
               <div className="absolute left-[46%] top-0 h-full w-1.5 bg-accent-400/40 rounded-full" />
               {/* Green space */}
-              <div className="absolute right-[10%] bottom-[12%] h-[26%] w-[30%] rounded-2xl bg-secondary-500/25 border border-secondary-500/40" />
+              <div className="absolute right-[10%] bottom-[12%] h-[26%] w-[30%] rounded-md bg-secondary-500/25 border border-secondary-500/40" />
 
               {PINS.map((pin, i) => (
                 <div

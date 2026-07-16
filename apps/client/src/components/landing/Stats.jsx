@@ -6,7 +6,7 @@ function Counter({ value, suffix = '', label, active, placeholder }) {
   const count = useCountUp(value ?? 0, active);
   return (
     <div className="text-center">
-      <p className="text-4xl sm:text-5xl font-bold text-white tabular-nums">
+      <p className="record text-4xl font-semibold text-white sm:text-5xl">
         {placeholder ?? (
           <>
             {count.toLocaleString()}
@@ -14,7 +14,7 @@ function Counter({ value, suffix = '', label, active, placeholder }) {
           </>
         )}
       </p>
-      <p className="mt-2 text-sm text-white/70">{label}</p>
+      <p className="eyebrow mt-3 text-white/60">{label}</p>
     </div>
   );
 }
@@ -61,8 +61,8 @@ export default function Stats() {
           ))}
           {/* Support is a commitment, not a measured number, so it is not a counter. */}
           <div className="text-center">
-            <p className="text-4xl sm:text-5xl font-bold text-white">24/7</p>
-            <p className="mt-2 text-sm text-white/70">Support</p>
+            <p className="record text-4xl font-semibold text-white sm:text-5xl">24/7</p>
+            <p className="eyebrow mt-3 text-white/60">Support</p>
           </div>
         </div>
       </div>

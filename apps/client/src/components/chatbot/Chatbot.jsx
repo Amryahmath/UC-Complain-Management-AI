@@ -80,7 +80,7 @@ export default function Chatbot() {
       </button>
 
       {open && (
-        <div className="fixed bottom-24 right-5 z-50 flex h-[520px] w-[min(92vw,380px)] flex-col overflow-hidden rounded-2xl border shadow-2xl bg-(--surface-raised) animate-[fade-up_.25s_ease-out_both]">
+        <div className="fixed bottom-24 right-5 z-50 flex h-[520px] w-[min(92vw,380px)] flex-col overflow-hidden rounded-md border shadow-2xl bg-(--surface-raised) animate-[fade-up_.25s_ease-out_both]">
           <div className="flex items-center gap-3 border-b bg-primary-600 px-4 py-3 text-white">
             <span className="grid h-9 w-9 place-items-center rounded-full bg-white/15">
               <Bot className="h-5 w-5" aria-hidden="true" />
@@ -102,11 +102,11 @@ export default function Chatbot() {
               >
                 <div
                   className={cn(
-                    'max-w-[85%] rounded-2xl px-3.5 py-2 text-sm leading-relaxed whitespace-pre-wrap',
+                    'max-w-[85%] rounded-md px-3.5 py-2 text-sm leading-relaxed whitespace-pre-wrap',
                     msg.role === 'user'
                       ? 'bg-primary-600 text-white rounded-br-sm'
                       : msg.error
-                        ? 'bg-red-50 dark:bg-red-950/40 text-red-700 dark:text-red-300 rounded-bl-sm'
+                        ? 'bg-accent-50 dark:bg-accent-500/10 text-accent-700 dark:text-accent-300 rounded-bl-sm'
                         : 'bg-(--surface-muted) rounded-bl-sm',
                   )}
                 >
@@ -117,7 +117,7 @@ export default function Chatbot() {
 
             {sending && (
               <div className="flex justify-start">
-                <div className="flex gap-1 rounded-2xl rounded-bl-sm bg-(--surface-muted) px-4 py-3">
+                <div className="flex gap-1 rounded-md rounded-bl-sm bg-(--surface-muted) px-4 py-3">
                   {[0, 150, 300].map((delay) => (
                     <span
                       key={delay}
@@ -160,13 +160,13 @@ export default function Chatbot() {
               onChange={(e) => setInput(e.target.value)}
               placeholder="Ask a question…"
               aria-label="Message"
-              className="flex-1 rounded-xl border border-slate-300 dark:border-slate-700 bg-(--surface) px-3 py-2 text-sm placeholder:text-slate-400 focus:border-primary-500"
+              className="flex-1 rounded-sm border border-slate-300 dark:border-slate-600 bg-(--surface) px-3 py-2 text-sm placeholder:text-slate-400 focus:border-primary-500"
             />
             <button
               type="submit"
               disabled={!input.trim() || sending}
               aria-label="Send"
-              className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-primary-600 text-white transition-opacity disabled:opacity-40"
+              className="grid h-9 w-9 shrink-0 place-items-center rounded-sm bg-primary-600 text-white transition-opacity disabled:opacity-40"
             >
               <Send className="h-4 w-4" />
             </button>

@@ -69,7 +69,7 @@ export default function ResetPassword() {
         />
 
         {errors.form && (
-          <p className="rounded-lg bg-red-50 dark:bg-red-950/40 px-3 py-2 text-sm text-red-600 dark:text-red-400">
+          <p className="rounded-sm bg-accent-50 dark:bg-accent-500/10 px-3 py-2 text-sm text-accent-600 dark:text-accent-300">
             {errors.form}
           </p>
         )}

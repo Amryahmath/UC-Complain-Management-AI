@@ -59,12 +59,12 @@ export default function DashboardLayout() {
   const sidebar = (
     <div className="flex h-full flex-col">
       <Link to="/" className="flex items-center gap-2.5 px-5 h-16 border-b shrink-0">
-        <span className="grid h-9 w-9 place-items-center rounded-xl bg-primary-600 text-white">
+        <span className="grid h-9 w-9 place-items-center rounded-sm bg-primary-600 text-white">
           <Building2 className="h-5 w-5" aria-hidden="true" />
         </span>
         <span className="leading-tight">
-          <span className="block text-sm font-bold">UC Kinniya</span>
-          <span className="block text-[10px] uppercase tracking-wider text-muted">
+          <span className="display block text-[13px]">UC KINNIYA</span>
+          <span className="eyebrow mt-1 block text-[9px]">
             {ROLE_LABEL[user?.role]}
           </span>
         </span>
@@ -80,7 +80,7 @@ export default function DashboardLayout() {
                 onClick={() => setOpen(false)}
                 className={({ isActive }) =>
                   cn(
-                    'flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition-colors',
+                    'flex items-center gap-3 rounded-sm px-3 py-2.5 text-sm font-medium transition-colors',
                     isActive
                       ? 'bg-primary-600 text-white shadow-sm'
                       : 'text-muted hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-(--text-strong)',
@@ -98,7 +98,7 @@ export default function DashboardLayout() {
       <div className="border-t p-3">
         <button
           onClick={signOut}
-          className="flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-muted hover:bg-red-50 dark:hover:bg-red-950/40 hover:text-red-600"
+          className="flex w-full items-center gap-3 rounded-sm px-3 py-2.5 text-sm font-medium text-muted hover:bg-accent-50 dark:hover:bg-accent-500/10 hover:text-accent-600"
         >
           <LogOut className="h-4.5 w-4.5" aria-hidden="true" />
           Sign out
@@ -125,7 +125,7 @@ export default function DashboardLayout() {
       <div className="lg:pl-64">
         <header className="sticky top-0 z-40 flex h-16 items-center gap-3 border-b glass px-4 sm:px-6">
           <button
-            className="lg:hidden grid h-9 w-9 place-items-center rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800"
+            className="lg:hidden grid h-9 w-9 place-items-center rounded-sm hover:bg-slate-100 dark:hover:bg-slate-800"
             onClick={() => setOpen((v) => !v)}
             aria-label="Toggle navigation"
           >
@@ -142,7 +142,7 @@ export default function DashboardLayout() {
           <button
             onClick={toggle}
             aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
-            className="grid h-9 w-9 place-items-center rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800"
+            className="grid h-9 w-9 place-items-center rounded-sm hover:bg-slate-100 dark:hover:bg-slate-800"
           >
             {theme === 'dark' ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
           </button>

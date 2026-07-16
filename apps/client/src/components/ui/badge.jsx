@@ -5,7 +5,8 @@ export function Badge({ className, children, ...props }) {
   return (
     <span
       className={cn(
-        'inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-medium',
+        // A record's state is a stamp, not a pill.
+        'inline-flex items-center gap-1 rounded-sm px-1.5 py-0.5 text-[11px] font-medium tracking-wide',
         className,
       )}
       {...props}
