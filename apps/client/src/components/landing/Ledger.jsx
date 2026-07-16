@@ -28,11 +28,11 @@ export function StatusRail({ status, animate = false }) {
   }
 
   return (
-    <span className="flex items-center gap-[3px]" role="img" aria-label={`Step ${reached + 1} of 4`}>
+    <span className="flex items-center gap-0.75" role="img" aria-label={`Step ${reached + 1} of 4`}>
       {RAIL.map((step, i) => {
         const filled = i <= reached;
         return (
-          <span key={step} className="flex items-center gap-[3px]">
+          <span key={step} className="flex items-center gap-0.75">
             <span
               className={cn(
                 'h-1.5 w-1.5 rounded-full',
@@ -105,7 +105,7 @@ function Row({ item, index }) {
  */
 export default function Ledger({ items = [], loading }) {
   return (
-    <div className="overflow-hidden rounded-md border border-(--border-subtle) bg-(--surface-raised) shadow-[var(--shadow-lift)]">
+    <div className="overflow-hidden rounded-md border border-(--border-subtle) bg-(--surface-raised) shadow-(--shadow-lift)">
       <div className="flex items-center justify-between border-b border-(--border-subtle) px-4 py-3 sm:px-5">
         <div className="flex items-center gap-2">
           <span className="relative flex h-1.5 w-1.5">

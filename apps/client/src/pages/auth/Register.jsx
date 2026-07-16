@@ -82,23 +82,29 @@ export default function Register() {
           error={errors.email}
           required
         />
-        <Input
-          label="Phone"
-          type="tel"
-          placeholder="+94 77 123 4567"
-          autoComplete="tel"
-          value={form.phone}
-          onChange={set('phone')}
-          error={errors.phone}
-        />
-        <Input
-          label="Address"
-          placeholder="Ward, street, Kinniya"
-          autoComplete="street-address"
-          value={form.address}
-          onChange={set('address')}
-          error={errors.address}
-        />
+        {/* The two optional fields share a row so the required path down the
+            form stays short. Both can be filled in later from Profile. */}
+        <div className="grid gap-4 sm:grid-cols-2">
+          <Input
+            label="Phone"
+            type="tel"
+            placeholder="+94 77 123 4567"
+            autoComplete="tel"
+            value={form.phone}
+            onChange={set('phone')}
+            error={errors.phone}
+            hint="Optional"
+          />
+          <Input
+            label="Address"
+            placeholder="Ward, street"
+            autoComplete="street-address"
+            value={form.address}
+            onChange={set('address')}
+            error={errors.address}
+            hint="Optional"
+          />
+        </div>
         <Input
           label="Password"
           type="password"

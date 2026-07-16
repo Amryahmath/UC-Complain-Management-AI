@@ -1,64 +1,86 @@
-import { Link } from 'react-router-dom';
-import { Building2, ArrowLeft } from 'lucide-react';
+import { Link, useLocation } from 'react-router-dom';
+import { ArrowLeft } from 'lucide-react';
 
-/** Split layout shared by login, register and the password flows. */
+/**
+ * Every counter form carries a code. These are the real thing the slip is for,
+ * not decoration — the code names which form you are holding.
+ */
+const FORM_CODES = {
+  '/login': 'UC/CMS/01',
+  '/register': 'UC/CMS/02',
+  '/forgot-password': 'UC/CMS/03',
+  '/reset-password': 'UC/CMS/04',
+};
+
+/**
+ * A single centred slip on ruled paper. No split panel and no marketing column:
+ * the job here is to get someone through the form, so the page is the form.
+ */
 export default function AuthLayout({ title, subtitle, children, footer }) {
-  return (
-    <div className="min-h-screen grid lg:grid-cols-2">
-      {/* Brand panel — decorative, so it is hidden from small screens entirely. */}
-      <div className="relative hidden flex-col justify-between overflow-hidden bg-primary-800 p-12 lg:flex">
-        {/* Ruled like a ledger page — the same device the record uses elsewhere. */}
-        <div
-          className="absolute inset-0 -z-10 opacity-[0.07]"
-          style={{
-            backgroundImage: 'repeating-linear-gradient(to bottom, #fff 0 1px, transparent 1px 32px)',
-          }}
-          aria-hidden="true"
-        />
+  const { pathname } = useLocation();
+  const code = FORM_CODES[pathname] ?? 'UC/CMS';
 
-        <Link to="/" className="flex w-fit items-center gap-2.5 text-white">
-          <span className="grid h-9 w-9 place-items-center rounded-sm bg-white/15">
-            <Building2 className="h-5 w-5" aria-hidden="true" />
-          </span>
-          <span className="display text-[13px]">UC KINNIYA</span>
+  return (
+    <div className="relative min-h-screen overflow-hidden px-4 py-10">
+      {/* Ledger rule — the same device the record uses, at a whisper. */}
+      <div
+        className="pointer-events-none absolute inset-0 -z-10 opacity-[0.5] dark:opacity-[0.35]"
+        style={{
+          backgroundImage:
+            'repeating-linear-gradient(to bottom, var(--border-subtle) 0 1px, transparent 1px 34px)',
+          maskImage: 'radial-gradient(ellipse 80% 60% at 50% 40%, black, transparent)',
+          WebkitMaskImage: 'radial-gradient(ellipse 80% 60% at 50% 40%, black, transparent)',
+        }}
+        aria-hidden="true"
+      />
+
+      <div className="mx-auto w-full max-w-[26rem]">
+        <Link
+          to="/"
+          className="mb-5 inline-flex items-center gap-1.5 text-[13px] text-muted transition-colors hover:text-(--text-strong)"
+        >
+          <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
+          Back to home
         </Link>
 
-        <div>
-          <h2 className="display text-[2.75rem] text-white">
-            Report it once.
-            <br />
-            Follow it
-            <br />
-            all the way.
-          </h2>
-          <p className="mt-6 max-w-sm text-[15px] leading-relaxed text-white/60">
-            Every complaint gets a number the day you file it, a department the same hour, and a
-            record you can follow until it is closed.
-          </p>
+        <div className="overflow-hidden rounded-md border border-(--border-subtle) bg-(--surface-raised) shadow-(--shadow-lift)">
+          {/* The slip header: who issued this form, and which form it is. */}
+          <div className="flex items-center justify-between gap-3 bg-primary-800 px-5 py-3">
+            <span className="flex items-center gap-2.5 text-white">
+              <svg
+                viewBox="0 0 24 24"
+                className="h-4 w-4"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.75"
+                aria-hidden="true"
+              >
+                <path d="M4 8h16" strokeLinecap="round" />
+                <path d="M4 12h16M4 16h10" strokeLinecap="round" opacity=".55" />
+                <circle cx="18" cy="16" r="2.5" />
+              </svg>
+              <span className="display text-[12px]">UC KINNIYA</span>
+            </span>
+            <span className="record text-[10px] tracking-wider text-white/55">{code}</span>
+          </div>
+
+          <div className="px-6 py-7 sm:px-7">
+            <h1 className="display text-[1.75rem]">{title}</h1>
+            {subtitle && <p className="mt-2 text-[13px] leading-relaxed text-muted">{subtitle}</p>}
+
+            <div className="mt-7">{children}</div>
+          </div>
+
+          {footer && (
+            <div className="border-t border-(--border-subtle) bg-(--surface-muted) px-6 py-3.5 text-center text-[13px] text-muted sm:px-7">
+              {footer}
+            </div>
+          )}
         </div>
 
-        <p className="record text-[10px] text-white/40">
-          © {new Date().getFullYear()} URBAN COUNCIL KINNIYA
+        <p className="record mt-5 text-center text-[10px] tracking-wider text-muted">
+          URBAN COUNCIL KINNIYA · TRINCOMALEE
         </p>
-      </div>
-
-      <div className="flex flex-col justify-center px-6 py-12 sm:px-12 bg-(--surface)">
-        <div className="mx-auto w-full max-w-sm">
-          <Link
-            to="/"
-            className="inline-flex items-center gap-1.5 text-sm text-muted hover:text-primary-600 mb-8"
-          >
-            <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-            Back to home
-          </Link>
-
-          <h1 className="display text-3xl">{title}</h1>
-          {subtitle && <p className="mt-2 text-[13px] text-muted">{subtitle}</p>}
-
-          <div className="mt-8">{children}</div>
-
-          {footer && <div className="mt-6 text-center text-sm text-muted">{footer}</div>}
-        </div>
       </div>
     </div>
   );
