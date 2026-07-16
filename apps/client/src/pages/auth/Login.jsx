@@ -65,7 +65,7 @@ export default function Login() {
         </>
       }
     >
-      <div className="grid grid-cols-2 gap-1 rounded-xl bg-[var(--surface-muted)] p-1 mb-6">
+      <div className="grid grid-cols-2 gap-1 rounded-xl bg-(--surface-muted) p-1 mb-6">
         {TABS.map((t) => (
           <button
             key={t.id}
@@ -76,7 +76,7 @@ export default function Login() {
             }}
             className={cn(
               'flex items-center justify-center gap-2 rounded-lg py-2 text-sm font-medium transition-colors',
-              tab === t.id ? 'bg-[var(--surface-raised)] shadow-sm' : 'text-muted hover:text-current',
+              tab === t.id ? 'bg-(--surface-raised) shadow-sm' : 'text-muted hover:text-current',
             )}
           >
             <t.icon className="h-4 w-4" aria-hidden="true" />

@@ -68,7 +68,7 @@ export default function Gallery() {
   const items = data?.items?.length ? data.items : FALLBACK.items;
 
   return (
-    <section id="gallery" className="py-24 bg-[var(--surface-muted)] border-y">
+    <section id="gallery" className="py-24 bg-(--surface-muted) border-y">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="max-w-2xl">
           <span className="text-sm font-semibold text-primary-600">Gallery</span>

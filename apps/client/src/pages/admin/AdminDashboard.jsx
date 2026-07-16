@@ -71,7 +71,7 @@ export default function AdminDashboard() {
                 </thead>
                 <tbody className="divide-y">
                   {data?.recent?.map((c) => (
-                    <tr key={c.id} className="hover:bg-[var(--surface-muted)]">
+                    <tr key={c.id} className="hover:bg-(--surface-muted)">
                       <td className="py-3">
                         <Link to={`/admin/complaints/${c.id}`} className="font-mono text-xs text-primary-600 hover:underline">
                           {c.reference}

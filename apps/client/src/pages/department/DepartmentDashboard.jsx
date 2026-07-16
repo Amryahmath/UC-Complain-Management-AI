@@ -104,7 +104,7 @@ export default function DepartmentDashboard() {
                       <p className="truncate text-sm font-medium">{w.name}</p>
                       <p className="truncate text-xs text-muted">{w.position || 'Field worker'}</p>
                     </div>
-                    <span className="shrink-0 rounded-full bg-[var(--surface-muted)] px-2 py-0.5 text-xs">
+                    <span className="shrink-0 rounded-full bg-(--surface-muted) px-2 py-0.5 text-xs">
                       {w._count?.complaints ?? 0} open
                     </span>
                   </li>

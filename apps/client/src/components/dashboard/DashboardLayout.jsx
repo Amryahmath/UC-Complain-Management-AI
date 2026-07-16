@@ -83,7 +83,7 @@ export default function DashboardLayout() {
                     'flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition-colors',
                     isActive
                       ? 'bg-primary-600 text-white shadow-sm'
-                      : 'text-muted hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-[var(--text-strong)]',
+                      : 'text-muted hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-(--text-strong)',
                   )
                 }
               >
@@ -108,9 +108,9 @@ export default function DashboardLayout() {
   );
 
   return (
-    <div className="min-h-screen bg-[var(--surface-muted)]">
+    <div className="min-h-screen bg-(--surface-muted)">
       {/* Desktop sidebar */}
-      <aside className="hidden lg:block fixed inset-y-0 left-0 w-64 border-r bg-[var(--surface-raised)]">
+      <aside className="hidden lg:block fixed inset-y-0 left-0 w-64 border-r bg-(--surface-raised)">
         {sidebar}
       </aside>
 
@@ -118,7 +118,7 @@ export default function DashboardLayout() {
       {open && (
         <div className="lg:hidden fixed inset-0 z-50 flex">
           <div className="fixed inset-0 bg-slate-950/50" onClick={() => setOpen(false)} />
-          <aside className="relative w-64 bg-[var(--surface-raised)] border-r">{sidebar}</aside>
+          <aside className="relative w-64 bg-(--surface-raised) border-r">{sidebar}</aside>
         </div>
       )}
 

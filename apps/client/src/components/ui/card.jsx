@@ -5,7 +5,7 @@ export function Card({ className, hover = false, ...props }) {
     <div
       className={cn(
         'surface-card',
-        hover && 'transition-transform duration-200 hover:-translate-y-1 hover:shadow-[var(--shadow-lift)]',
+        hover && 'transition-transform duration-200 hover:-translate-y-1 hover:shadow-(--shadow-lift)',
         className,
       )}
       {...props}

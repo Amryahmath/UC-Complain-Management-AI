@@ -34,7 +34,7 @@ export default function ForgotPassword() {
             <MailCheck className="h-6 w-6" aria-hidden="true" />
           </span>
           <p className="mt-4 text-sm text-muted">
-            We sent a link to <span className="font-medium text-[var(--text-strong)]">{email}</span>.
+            We sent a link to <span className="font-medium text-(--text-strong)">{email}</span>.
             It expires in one hour.
           </p>
           <Link to="/login">

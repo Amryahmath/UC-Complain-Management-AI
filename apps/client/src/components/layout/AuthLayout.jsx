@@ -41,7 +41,7 @@ export default function AuthLayout({ title, subtitle, children, footer }) {
         </p>
       </div>
 
-      <div className="flex flex-col justify-center px-6 py-12 sm:px-12 bg-[var(--surface)]">
+      <div className="flex flex-col justify-center px-6 py-12 sm:px-12 bg-(--surface)">
         <div className="mx-auto w-full max-w-sm">
           <Link
             to="/"

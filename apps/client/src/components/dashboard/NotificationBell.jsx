@@ -77,7 +77,7 @@ export default function NotificationBell() {
       </button>
 
       {open && (
-        <div className="absolute right-0 mt-2 w-80 overflow-hidden rounded-xl border shadow-lg bg-[var(--surface-raised)] z-50">
+        <div className="absolute right-0 mt-2 w-80 overflow-hidden rounded-xl border shadow-lg bg-(--surface-raised) z-50">
           <div className="flex items-center justify-between border-b px-4 py-2.5">
             <p className="text-sm font-semibold">Notifications</p>
             {unread > 0 && (
@@ -100,7 +100,7 @@ export default function NotificationBell() {
                   key={item.id}
                   onClick={() => openItem(item)}
                   className={cn(
-                    'block w-full border-b px-4 py-3 text-left last:border-0 hover:bg-[var(--surface-muted)]',
+                    'block w-full border-b px-4 py-3 text-left last:border-0 hover:bg-(--surface-muted)',
                     !item.isRead && 'bg-primary-50/60 dark:bg-primary-500/5',
                   )}
                 >

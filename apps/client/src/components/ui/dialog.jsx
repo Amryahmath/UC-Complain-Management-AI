@@ -37,7 +37,7 @@ export function Dialog({ open, onClose, title, description, children, className 
         role="dialog"
         aria-modal="true"
         aria-label={title}
-        className={cn('w-full max-w-lg rounded-2xl border bg-[var(--surface-raised)] shadow-2xl animate-[fade-up_.2s_ease-out_both]', className)}
+        className={cn('w-full max-w-lg rounded-2xl border bg-(--surface-raised) shadow-2xl animate-[fade-up_.2s_ease-out_both]', className)}
       >
         <div className="flex items-start justify-between gap-4 border-b p-5">
           <div>

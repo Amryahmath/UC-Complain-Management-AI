@@ -90,7 +90,7 @@ export default function ComplaintsList({ basePath }) {
                 }}
                 placeholder="Search reference, title or location…"
                 aria-label="Search complaints"
-                className="h-10 w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-[var(--surface)] pl-9 pr-3 text-sm placeholder:text-slate-400 focus:border-primary-500"
+                className="h-10 w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-(--surface) pl-9 pr-3 text-sm placeholder:text-slate-400 focus:border-primary-500"
               />
             </div>
           </div>

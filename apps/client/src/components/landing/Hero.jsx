@@ -138,7 +138,7 @@ export default function Hero() {
         </div>
       </div>
 
-      <div className="absolute bottom-0 inset-x-0 h-24 bg-gradient-to-t from-[var(--surface)] to-transparent" />
+      <div className="absolute bottom-0 inset-x-0 h-24 bg-gradient-to-t from-(--surface) to-transparent" />
     </section>
   );
 }

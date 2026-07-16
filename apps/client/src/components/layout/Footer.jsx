@@ -16,7 +16,7 @@ const QUICK_LINKS = [
 
 export default function Footer() {
   return (
-    <footer id="contact" className="border-t bg-[var(--surface-muted)]">
+    <footer id="contact" className="border-t bg-(--surface-muted)">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-14">
         <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-4">
           <div>
@@ -86,7 +86,7 @@ export default function Footer() {
           <div>
             <h3 className="font-semibold text-sm">Find us</h3>
             {/* Placeholder for an embedded Google Map; swap in an <iframe> when a key is available. */}
-            <div className="mt-4 aspect-[4/3] rounded-xl border border-dashed grid place-items-center bg-[var(--surface)] text-center px-4">
+            <div className="mt-4 aspect-[4/3] rounded-xl border border-dashed grid place-items-center bg-(--surface) text-center px-4">
               <div>
                 <MapPin className="h-6 w-6 mx-auto text-primary-600" aria-hidden="true" />
                 <p className="mt-2 text-xs text-muted">

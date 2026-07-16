@@ -99,7 +99,7 @@ export default function GalleryAdmin() {
         <div className="grid gap-4 sm:grid-cols-3 lg:grid-cols-4">
           {items.map((item) => (
             <Card key={item.id} className={cn('overflow-hidden', !item.isVisible && 'opacity-60')}>
-              <div className="aspect-video bg-[var(--surface-muted)]">
+              <div className="aspect-video bg-(--surface-muted)">
                 {/* A broken or placeholder URL must not blow out the card. */}
                 <img
                   src={item.url}

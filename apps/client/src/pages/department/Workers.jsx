@@ -156,7 +156,7 @@ export default function Workers() {
                 </div>
 
                 <div className="mt-4 flex items-center justify-between border-t pt-3">
-                  <span className="rounded-full bg-[var(--surface-muted)] px-2 py-0.5 text-xs">
+                  <span className="rounded-full bg-(--surface-muted) px-2 py-0.5 text-xs">
                     {w._count?.complaints ?? 0} open
                   </span>
                   <div className="flex gap-1">

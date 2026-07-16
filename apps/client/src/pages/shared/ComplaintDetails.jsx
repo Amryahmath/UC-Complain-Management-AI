@@ -237,7 +237,7 @@ export default function ComplaintDetails() {
               {c.history
                 .filter((h) => h.comment)
                 .map((h) => (
-                  <div key={h.id} className="rounded-xl bg-[var(--surface-muted)] p-3.5">
+                  <div key={h.id} className="rounded-xl bg-(--surface-muted) p-3.5">
                     <div className="flex items-center justify-between gap-2">
                       <p className="text-sm font-medium">{h.actor}</p>
                       <p className="text-xs text-muted">{formatDate(h.createdAt, true)}</p>

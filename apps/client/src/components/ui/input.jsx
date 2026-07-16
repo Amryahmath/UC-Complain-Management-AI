@@ -2,7 +2,7 @@ import { forwardRef, useId } from 'react';
 import { cn } from '@/lib/utils';
 
 const fieldStyles =
-  'w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-[var(--surface)] px-3 py-2 text-sm transition-colors placeholder:text-slate-400 focus:border-primary-500 disabled:opacity-60';
+  'w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-(--surface) px-3 py-2 text-sm transition-colors placeholder:text-slate-400 focus:border-primary-500 disabled:opacity-60';
 
 export function Label({ className, children, required, ...props }) {
   return (

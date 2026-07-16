@@ -80,7 +80,7 @@ export default function Chatbot() {
       </button>
 
       {open && (
-        <div className="fixed bottom-24 right-5 z-50 flex h-[520px] w-[min(92vw,380px)] flex-col overflow-hidden rounded-2xl border shadow-2xl bg-[var(--surface-raised)] animate-[fade-up_.25s_ease-out_both]">
+        <div className="fixed bottom-24 right-5 z-50 flex h-[520px] w-[min(92vw,380px)] flex-col overflow-hidden rounded-2xl border shadow-2xl bg-(--surface-raised) animate-[fade-up_.25s_ease-out_both]">
           <div className="flex items-center gap-3 border-b bg-primary-600 px-4 py-3 text-white">
             <span className="grid h-9 w-9 place-items-center rounded-full bg-white/15">
               <Bot className="h-5 w-5" aria-hidden="true" />
@@ -107,7 +107,7 @@ export default function Chatbot() {
                       ? 'bg-primary-600 text-white rounded-br-sm'
                       : msg.error
                         ? 'bg-red-50 dark:bg-red-950/40 text-red-700 dark:text-red-300 rounded-bl-sm'
-                        : 'bg-[var(--surface-muted)] rounded-bl-sm',
+                        : 'bg-(--surface-muted) rounded-bl-sm',
                   )}
                 >
                   {msg.content}
@@ -117,7 +117,7 @@ export default function Chatbot() {
 
             {sending && (
               <div className="flex justify-start">
-                <div className="flex gap-1 rounded-2xl rounded-bl-sm bg-[var(--surface-muted)] px-4 py-3">
+                <div className="flex gap-1 rounded-2xl rounded-bl-sm bg-(--surface-muted) px-4 py-3">
                   {[0, 150, 300].map((delay) => (
                     <span
                       key={delay}
@@ -137,7 +137,7 @@ export default function Chatbot() {
                     <button
                       key={s}
                       onClick={() => send(s)}
-                      className="rounded-full border px-2.5 py-1 text-xs hover:bg-[var(--surface-muted)] transition-colors"
+                      className="rounded-full border px-2.5 py-1 text-xs hover:bg-(--surface-muted) transition-colors"
                     >
                       {s}
                     </button>
@@ -160,7 +160,7 @@ export default function Chatbot() {
               onChange={(e) => setInput(e.target.value)}
               placeholder="Ask a question…"
               aria-label="Message"
-              className="flex-1 rounded-xl border border-slate-300 dark:border-slate-700 bg-[var(--surface)] px-3 py-2 text-sm placeholder:text-slate-400 focus:border-primary-500"
+              className="flex-1 rounded-xl border border-slate-300 dark:border-slate-700 bg-(--surface) px-3 py-2 text-sm placeholder:text-slate-400 focus:border-primary-500"
             />
             <button
               type="submit"

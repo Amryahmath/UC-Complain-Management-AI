@@ -63,7 +63,7 @@ export default function MapSection() {
                 the observer would hide the map for good if it never fires. */}
             <div
               className={cn(
-                'relative aspect-square rounded-3xl border bg-[var(--surface-muted)] shadow-[var(--shadow-lift)]',
+                'relative aspect-square rounded-3xl border bg-(--surface-muted) shadow-(--shadow-lift)',
                 inView && 'animate-[fade-up_.7s_ease-out_both]',
               )}
               style={{ transform: 'rotateX(52deg) rotateZ(-38deg) scale(.86)', transformStyle: 'preserve-3d' }}

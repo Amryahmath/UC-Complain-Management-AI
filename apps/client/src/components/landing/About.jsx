@@ -69,7 +69,7 @@ export default function About() {
         </div>
       </section>
 
-      <section id="services" className="py-24 bg-[var(--surface-muted)] border-y">
+      <section id="services" className="py-24 bg-(--surface-muted) border-y">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="max-w-2xl">
             <span className="text-sm font-semibold text-primary-600">Services</span>

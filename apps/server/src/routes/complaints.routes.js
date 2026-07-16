@@ -214,18 +214,19 @@ router.patch(
     const department = await prisma.department.findUnique({ where: { id: complaint.departmentId } });
 
     const updated = await prisma.$transaction(async (tx) => {
-      const next = await tx.complaint.update({
-        where: { id: complaint.id },
-        data: { workerId: worker.id, status: COMPLAINT_STATUS.ASSIGNED },
-        include: complaintInclude,
-      });
+      // History is written first so the returned complaint already includes this
+      // entry — otherwise the timeline the client renders is one step stale.
       await addHistory(tx, {
         complaintId: complaint.id,
         status: COMPLAINT_STATUS.ASSIGNED,
         actor: req.auth.name,
         comment: `Assigned to ${worker.name}${worker.position ? ` (${worker.position})` : ''}.`,
       });
-      return next;
+      return tx.complaint.update({
+        where: { id: complaint.id },
+        data: { workerId: worker.id, status: COMPLAINT_STATUS.ASSIGNED },
+        include: complaintInclude,
+      });
     });
 
     // Email and notifications happen after the transaction commits: a mail
@@ -275,14 +276,7 @@ router.patch(
     const isDone = data.status === COMPLAINT_STATUS.RESOLVED;
 
     const updated = await prisma.$transaction(async (tx) => {
-      const next = await tx.complaint.update({
-        where: { id: complaint.id },
-        data: {
-          status: data.status,
-          ...(isDone && { resolvedAt: new Date(), resolutionNote: data.note || null }),
-        },
-        include: complaintInclude,
-      });
+      // History first, so the returned complaint carries this timeline entry.
       await addHistory(tx, {
         complaintId: complaint.id,
         status: data.status,
@@ -290,7 +284,14 @@ router.patch(
         comment: data.note || null,
         userId: req.auth.role === ROLES.DEPARTMENT ? null : req.auth.id,
       });
-      return next;
+      return tx.complaint.update({
+        where: { id: complaint.id },
+        data: {
+          status: data.status,
+          ...(isDone && { resolvedAt: new Date(), resolutionNote: data.note || null }),
+        },
+        include: complaintInclude,
+      });
     });
 
     if (req.auth.role !== ROLES.CITIZEN) {
@@ -348,7 +349,20 @@ router.patch(
     const movingDepartment = data.departmentId && data.departmentId !== complaint.departmentId;
 
     const updated = await prisma.$transaction(async (tx) => {
-      const next = await tx.complaint.update({
+      // Record that a human overrode the AI, so the analytics can measure it.
+      await tx.aIAnalysis.updateMany({
+        where: { complaintId: complaint.id },
+        data: { overridden: true },
+      });
+
+      // History first, so the returned complaint carries this timeline entry.
+      await addHistory(tx, {
+        complaintId: complaint.id,
+        actor: req.auth.name,
+        comment: `${parts.join(' and ') || 'Routing reviewed'}${data.note ? `. ${data.note}` : ''}`,
+      });
+
+      return tx.complaint.update({
         where: { id: complaint.id },
         data: {
           ...(data.departmentId && { departmentId: data.departmentId }),
@@ -358,19 +372,6 @@ router.patch(
         },
         include: complaintInclude,
       });
-
-      // Record that a human overrode the AI, so the analytics can measure it.
-      await tx.aIAnalysis.updateMany({
-        where: { complaintId: complaint.id },
-        data: { overridden: true },
-      });
-
-      await addHistory(tx, {
-        complaintId: complaint.id,
-        actor: req.auth.name,
-        comment: `${parts.join(' and ') || 'Routing reviewed'}${data.note ? `. ${data.note}` : ''}`,
-      });
-      return next;
     });
 
     res.json({ complaint: updated });

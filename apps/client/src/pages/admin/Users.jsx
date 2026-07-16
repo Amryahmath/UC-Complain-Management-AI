@@ -55,7 +55,7 @@ export default function Users() {
                 }}
                 placeholder="Search by name or email…"
                 aria-label="Search users"
-                className="h-10 w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-[var(--surface)] pl-9 pr-3 text-sm placeholder:text-slate-400 focus:border-primary-500"
+                className="h-10 w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-(--surface) pl-9 pr-3 text-sm placeholder:text-slate-400 focus:border-primary-500"
               />
             </div>
           </div>
@@ -102,7 +102,7 @@ export default function Users() {
                 </thead>
                 <tbody className="divide-y">
                   {items.map((u) => (
-                    <tr key={u.id} className="hover:bg-[var(--surface-muted)]">
+                    <tr key={u.id} className="hover:bg-(--surface-muted)">
                       <td className="py-3">
                         <div className="flex items-center gap-2.5">
                           <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-primary-600 text-[10px] font-semibold text-white">
